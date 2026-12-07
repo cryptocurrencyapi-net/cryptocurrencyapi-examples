@@ -54,7 +54,7 @@ API_KEY=... node demo.js eth     # or: python demo.py eth, php demo.php eth
 ```
 
 The demo makes two fresh addresses and sends everything from the first to the second, printing every answer of the API.
-A fresh address holds nothing, so `prepareTransaction` refuses at once with `insufficient_balance`: that is expected.
+A fresh address holds nothing, so `prepareTransaction` refuses at once with `insufficient_funds`: that is expected.
 Send some coins to address 1 and run the demo again with `PRIVATE_KEY=<its key>` to see a transfer go through.
 
 What it prints, on ETH (the private key is cut here):
@@ -69,7 +69,7 @@ address 2, the recipient: 0xa86469Bc50b3C2d5E7057EFADee00Df8b34aBcDd
 
 prepareTransaction → HTTP 400
 {
-  "error": "insufficient_balance",
+  "error": "insufficient_funds",
   "values": {
     "have": "0",
     "need": "0.000003822000000001"

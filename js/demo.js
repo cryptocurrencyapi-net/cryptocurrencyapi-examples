@@ -52,4 +52,4 @@ console.log('\nsignatures:', JSON.stringify(signatures, null, 2));
 // getTransactionByHash and repeat this same request if need be, but do not prepare the payment
 // again, that could pay twice. A 503 broadcast_failed means no node got the transaction:
 // repeating the request or preparing the payment again is safe
-await call(chain, 'sendPreparedTransaction', { tx_id: prepared.tx_id, signatures });
+await call(chain, 'sendPreparedTransaction', { prepared_id: prepared.prepared_id, signatures });

@@ -79,7 +79,7 @@ prepareTransaction → HTTP 400
 
 Here `need` is the gas plus 1 wei: the smallest balance that leaves something to send.
 
-Success is the HTTP status, and the body holds only data: `sendPreparedTransaction` answers `{"result": "<txid>"}`.
+Success is the HTTP status, and the body holds only data: `sendPreparedTransaction` answers `{"txid": "<txid>"}`.
 A refusal is `{"error": <code>, "values": {...}}`.
 
 **`504 broadcast_unknown`** means the outcome is unknown: a node that did not answer may have taken the transaction.

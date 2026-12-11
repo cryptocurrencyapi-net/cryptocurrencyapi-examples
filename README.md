@@ -50,7 +50,7 @@ The answer has the same fields and formats as `POST /api/{chain}/generateAddress
 ## The whole cycle
 
 ```bash
-API_KEY=... node demo.js eth     # or: python demo.py eth, php demo.php eth
+API_TOKEN=... node demo.js eth     # or: python demo.py eth, php demo.php eth
 ```
 
 The demo makes two fresh addresses and sends everything from the first to the second, printing every answer of the API.

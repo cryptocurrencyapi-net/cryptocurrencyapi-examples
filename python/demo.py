@@ -1,7 +1,7 @@
 """The whole cycle on two fresh addresses: create the keys, prepare a transfer of everything from the
 first address to the second, sign it, send it. Every answer of the API is printed as it came.
 
-    API_KEY=... python demo.py <chain>
+    API_TOKEN=... python demo.py <chain>
 
 A fresh address holds nothing, so at some step the API or the chain answers that there are no funds:
 that is expected, the point is to see each step. Send some coins to address 1 and run it with that
@@ -25,7 +25,7 @@ def call(chain, method, body):
         "%s/api/%s/%s" % (API_URL, chain, method),
         data=json.dumps(body).encode(),
         method="POST",
-        headers={"Content-Type": "application/json", "X-API-Key": os.environ["API_KEY"]},
+        headers={"Content-Type": "application/json", "X-API-Token": os.environ["API_TOKEN"]},
     )
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -37,8 +37,8 @@ def call(chain, method, body):
     return data if status == 200 else None
 
 
-if len(sys.argv) != 2 or sys.argv[1] not in FAMILY or not os.environ.get("API_KEY"):
-    sys.exit("usage: API_KEY=... python demo.py <chain>\nchains: " + " ".join(FAMILY))
+if len(sys.argv) != 2 or sys.argv[1] not in FAMILY or not os.environ.get("API_TOKEN"):
+    sys.exit("usage: API_TOKEN=... python demo.py <chain>\nchains: " + " ".join(FAMILY))
 chain = sys.argv[1]
 
 # 1. Keys. In real life the private key is stored, safely: it is what signs

@@ -1,7 +1,7 @@
 // The whole cycle on two fresh addresses: create the keys, prepare a transfer of everything from the
 // first address to the second, sign it, send it. Every answer of the API is printed as it came.
 //
-//   API_KEY=... node demo.js <chain>
+//   API_TOKEN=... node demo.js <chain>
 //
 // A fresh address holds nothing, so at some step the API or the chain answers that there are no funds:
 // that is expected, the point is to see each step. Send some coins to address 1 and run it with that
@@ -15,7 +15,7 @@ const API_URL = process.env.API_URL || 'https://api.cryptocurrencyapi.net';
 async function call(chain, method, body) {
   const response = await fetch(`${API_URL}/api/${chain}/${method}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-API-Key': process.env.API_KEY },
+    headers: { 'Content-Type': 'application/json', 'X-API-Token': process.env.API_TOKEN },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(60_000),
   });
@@ -26,8 +26,8 @@ async function call(chain, method, body) {
 }
 
 const chain = process.argv[2];
-if (!FAMILY[chain] || !process.env.API_KEY) {
-  console.error(`usage: API_KEY=... node demo.js <chain>\nchains: ${Object.keys(FAMILY).join(' ')}`);
+if (!FAMILY[chain] || !process.env.API_TOKEN) {
+  console.error(`usage: API_TOKEN=... node demo.js <chain>\nchains: ${Object.keys(FAMILY).join(' ')}`);
   process.exit(1);
 }
 

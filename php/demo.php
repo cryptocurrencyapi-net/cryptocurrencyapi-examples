@@ -2,7 +2,7 @@
 // The whole cycle on two fresh addresses: create the keys, prepare a transfer of everything from the
 // first address to the second, sign it, send it. Every answer of the API is printed as it came.
 //
-//   API_KEY=... php demo.php <chain>
+//   API_TOKEN=... php demo.php <chain>
 //
 // A fresh address holds nothing, so at some step the API or the chain answers that there are no funds:
 // that is expected, the point is to see each step. Send some coins to address 1 and run it with that
@@ -17,7 +17,7 @@ function api_call(string $chain, string $method, array $body): ?array
     curl_setopt_array($curl, [
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_SLASHES),
-        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'X-API-Key: ' . getenv('API_KEY')],
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'X-API-Token: ' . getenv('API_TOKEN')],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 60,
     ]);
@@ -29,8 +29,8 @@ function api_call(string $chain, string $method, array $body): ?array
 }
 
 $chain = $argv[1] ?? '';
-if (!isset(Keys::FAMILY[$chain]) || !getenv('API_KEY')) {
-    fwrite(STDERR, "usage: API_KEY=... php demo.php <chain>\nchains: " . implode(' ', array_keys(Keys::FAMILY)) . "\n");
+if (!isset(Keys::FAMILY[$chain]) || !getenv('API_TOKEN')) {
+    fwrite(STDERR, "usage: API_TOKEN=... php demo.php <chain>\nchains: " . implode(' ', array_keys(Keys::FAMILY)) . "\n");
     exit(1);
 }
 

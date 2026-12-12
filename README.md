@@ -133,7 +133,7 @@ The receiver answers `200` to a genuine callback and `401` to anything else. Two
 
 The same event may come again, for example after a chain reorganisation with `reorg: true`, so handling it twice must
 do no harm. Any answer other than `2xx` is retried three times, after 5, 10 and 30 seconds, and then the notification
-waits a day for `POST /api/webhooks/poll`. Every attempt carries a new `X-Nonce`: the same nonce twice means one attempt
+waits a day for `POST /api/pollWebhooks`. Every attempt carries a new `X-Nonce`: the same nonce twice means one attempt
 reached you twice.
 
 `webhook.php` answers `500` while `WEBHOOK_SECRET` is not set. Under php-fpm or Apache the environment of your shell
